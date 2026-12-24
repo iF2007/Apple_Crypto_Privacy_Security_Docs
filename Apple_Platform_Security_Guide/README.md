@@ -1,4 +1,4 @@
-# Apple Platform Security Guide
+# 🛡️ Apple Platform Security Guide
 
 Archived PDF editions of Apple's Platform Security guide (2019–2026), with SHA-256 checksums in [`CHECKSUMS.txt`](CHECKSUMS.txt).
 
