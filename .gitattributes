@@ -3,6 +3,7 @@
 
 # Binary files - prevent text diffs, line ending modification, or corruption
 *.pdf binary
+*.PDF binary
 *.png binary
 *.jpg binary
 *.jpeg binary
@@ -11,9 +12,10 @@
 *.zip binary
 *.tar.gz binary
 
-# Documentation and configuration
+# Documentation, config, and scripts
 *.md text
 *.txt text
 *.yml text
 *.yaml text
+*.py text eol=lf
 *.sh text eol=lf
