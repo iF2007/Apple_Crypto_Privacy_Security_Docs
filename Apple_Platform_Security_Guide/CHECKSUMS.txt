@@ -5,6 +5,7 @@
 0fca180b93a847e100d9d4c726453a7c010de193c7fc61c627813f97104fba3c  2021-Feb-apple-platform-security-guide.pdf
 19265062bd84d90868eb6752f3c809c6649592bf27a19ee042be5959276d92b9  2021-May-apple-platform-security-guide.pdf
 878f2df706bcf7fea71f421318c1c99a5d1df42f8871141c27720ddd633ad546  2022-May-apple-platform-security-guide.pdf
+0e5352e4c16f5f1fd8ec96e7890eaff53e3d856b4ad90bf145b5b46bfa04d98c  2022-Dec-apple-platform-security-guide.pdf
 ebad4d87376363b6f5ed11e7f2e9bfed5960c2d6a8cc83c89a3e68c4cc8c0075  2024-May-apple-platform-security-guide.pdf
 828d7658cbb6ebddd0ef89d450344aae927c473de9b3e4ec8dd3ac1beed6bcd8  2024-Dec-apple-platform-security-guide.pdf
 46702ba1467717fc21e86852e8bc9f8ff16f2ae4a110e62a3f9b0f3ec3c24582  2026-Jan-apple-platform-security-guide.pdf
