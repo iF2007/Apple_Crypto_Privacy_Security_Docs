@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download and check latest PDF
         id: check
@@ -56,7 +56,7 @@ jobs:
           echo "SHA-256: $sha (already tracked: $found)"
 
       - name: Archive new edition and update metadata
-        if: steps.check.outputs.found == 'false' || inputs.force
+        if: steps.check.outputs.found == 'false' || inputs.force == true
         id: archive
         env:
           CURRENT_SHA: ${{ steps.check.outputs.sha }}
@@ -75,13 +75,15 @@ jobs:
 
           cp "$TMP_PDF" "$dest"
           printf '%s  %s\n' "$CURRENT_SHA" "$(basename "$dest")" >> "$CHECKSUMS_FILE"
+          (cd "$GUIDE_DIR" && sha256sum -c CHECKSUMS.txt)
           python3 .github/scripts/sync_readme.py
+          python3 .github/scripts/sync_readme.py --check
 
           echo "dest=$dest" >> "$GITHUB_OUTPUT"
           echo "Archived: $dest"
 
       - name: Commit and push changes
-        if: steps.check.outputs.found == 'false' || inputs.force
+        if: steps.check.outputs.found == 'false' || inputs.force == true
         env:
           DEST: ${{ steps.archive.outputs.dest }}
         run: |

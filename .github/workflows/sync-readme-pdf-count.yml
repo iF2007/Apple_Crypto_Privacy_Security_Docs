@@ -1,27 +1,52 @@
-name: Sync README PDF Count
+name: Sync README Counts
 
 on:
   push:
     branches:
       - master
+  pull_request:
+    branches:
+      - master
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: sync-readme-pdf-count
-  cancel-in-progress: false
+  group: sync-readme-counts-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  sync-count:
+  validate:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Sync README counts
-        run: python3 .github/scripts/sync_readme.py
+      - name: Verify README counts and archive integrity
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/sync_readme.py --check
+          (cd Apple_Platform_Security_Guide && sha256sum -c CHECKSUMS.txt)
+
+  sync-count:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Sync README counts and verify integrity
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/sync_readme.py
+          python3 .github/scripts/sync_readme.py --check
+          (cd Apple_Platform_Security_Guide && sha256sum -c CHECKSUMS.txt)
 
       - name: Commit and push if README changed
         run: |
@@ -35,5 +60,5 @@ jobs:
             exit 0
           fi
 
-          git commit -m "docs: sync PDF counts in README"
+          git commit -m "docs: sync document counts in README"
           git push origin HEAD:master
